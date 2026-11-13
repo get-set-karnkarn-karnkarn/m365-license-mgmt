@@ -1,93 +1,88 @@
 # M365 License Management
 
-Bulk assign Microsoft 365 licenses across a tenant by matching existing licenses or importing a CSV.
+Add, swap, or remove Microsoft 365 licenses for a client without clicking through the admin portal one user at a time.
 
-## What it touches
+## How it stays safe
 
-**Modifies user accounts.** Unlike audit tools, this script makes changes in Entra ID:
-- Assigns licenses to users via `Set-MgUserLicense`.
-- Sets user `UsageLocation` (2-letter country code) if missing, which Microsoft 365 requires before licensing.
+**Nothing changes in the tenant until you review the plan and confirm it.**
 
-### Safeguards built in
-- **Dry-run by default:** When prompted, pressing Enter runs a simulation first without making any changes.
-- **10-second abort countdown:** Gives you time to cancel before assignments begin.
-- **Duplicate check:** Automatically skips users who already have the target license.
+Every run builds a preview plan first and saves a spreadsheet of what will happen before touching a single account:
+- **Seat shortage check:** Stops you if the client doesn't have enough spare licenses (and lets you cap the batch to what's free).
+- **Group-managed protection:** Skips licenses controlled by Entra security groups so you don't fight group rules.
+- **Data loss warning:** Flags users in red (`DATA AT RISK`) if removing or swapping a license would wipe out their Exchange mailbox or OneDrive/SharePoint access.
+- **Backup snapshot:** Saves a copy of everyone's current licenses right before making live changes.
+- **Tiered checks:** Small adds take one `y/N`. Big changes or anything risking mailbox/SharePoint data require typing the client's domain name or an exact confirmation phrase (like `REMOVE 42`).
 
-### Permissions & Scopes needed
-Connects via delegated admin authentication using Microsoft Graph PowerShell (`Connect-MgGraph`).
-- Required Graph scopes: `User.ReadWrite.All`, `Directory.Read.All`, `Organization.Read.All`
-- Admin role needed: **License Administrator** or **Global Administrator** in the target tenant.
-
----
-
-## Requirements
-
-- Windows 10 or 11 (uses Windows Forms for GUI dialogs)
-- PowerShell 5.1 or PowerShell 7
-- Microsoft Graph modules:
-  - `Microsoft.Graph.Authentication`
-  - `Microsoft.Graph.Users`
-  - `Microsoft.Graph.Identity.DirectoryManagement`
-
-If modules are missing, the launcher prompts to install them automatically for the current user.
+### What it touches & Permissions
+When you approve a plan to run live, it updates user `UsageLocation` (if missing) and assigns/removes licenses via Microsoft Graph (`Set-MgUserLicense`, `Update-MgUser`).
+- **Sign-in scopes:** `User.ReadWrite.All`, `Organization.Read.All`
+- **Admin role needed:** **License Administrator** or **Global Administrator** in the client tenant.
 
 ---
 
 ## Download
 
-Clone the repo or grab the script directly:
+**Simplest way:** Click the green **Code** button at the top of this page, click **Download ZIP**, and extract `lic.bat` anywhere on your PC.
 
+Or grab it via terminal:
 ```powershell
-# Clone with git
 git clone https://github.com/get-set-karnkarn-karnkarn/m365-license-mgmt.git
-
-# Or with GitHub CLI
+# or
 gh repo clone get-set-karnkarn-karnkarn/m365-license-mgmt
 ```
-Or click **Code** > **Download ZIP** on the GitHub repo page.
 
 ---
 
-## Quick start
+## Requirements
 
-Double-click `lic.bat` in Windows Explorer, or run it from a terminal:
+- Windows 10 or 11 (PowerShell 5.1 or 7).
+- **First-time run:** If your PC doesn't have the Microsoft Graph PowerShell modules yet, the script will ask `Install missing modules from PSGallery for CurrentUser? (y/N)`. Type `y` and wait a minute for them to finish.
 
-```cmd
-.\lic.bat
-```
+---
 
-1. **Enter tenant:** Type the client's domain name (e.g. `contoso.com`) or tenant GUID.
-2. **Choose mode:**
-   - **Mode 1 (Match License):** Finds everyone who currently holds a source license (e.g. Business Basic) and adds the target license (e.g. Teams Phone or Business Premium).
-   - **Mode 2 (CSV Upload):** Opens a file picker to select a CSV file containing a `UserPrincipalName` column.
-3. **Select target license:** Enter the number corresponding to the license you want to assign from the numbered list of available tenant SKUs.
-4. **UsageLocation check:** If any user lacks a country code, a dialog prompts for a 2-letter country code (e.g. `US`, `GB`) with an option to apply it to all remaining users.
-5. **Dry-run prompt:** Press Enter to run a dry-run test first. Type `n` when you are ready to make live changes.
-6. **Results:** A summary CSV is exported to `C:\temp\`.
+## Step-by-step guide
+
+1. **Open the tool:** Double-click `lic.bat` in Windows Explorer.
+2. **Pick the client:** Type the client's domain name (e.g. `contoso.com`) or Tenant ID. A Microsoft sign-in window will pop up—log in with your admin account for that client.
+3. **Confirm the tenant:** Check the company name and domain shown on screen, then type `y` to confirm you're in the right tenant.
+4. **Pick an action from the menu:**
+   - `[1] Add License`: Give a license to users from a CSV file, or to all active staff who don't have it yet.
+   - `[2] Swap / Replace`: Take away an old license and give a new one at the same time (e.g. Business Basic to Business Premium). Ask it to preserve disabled sub-apps (like Teams turned off) if the client uses custom plans.
+   - `[3] Remove License`: Take away a license from everyone holding it or from a CSV list.
+   - `[4] Switch Tenant` / `[5] Refresh SKUs`: Jump to a different client or reload free seat counts after buying more licenses.
+5. **Choose who gets updated:** Either everyone currently holding a specific license, or drag and drop a `.csv` file onto the window.
+   - *CSV format:* Needs a `UserPrincipalName` column. An optional `UsageLocation` column is also picked up if present.
+6. **Fix missing country codes (if asked):** Microsoft requires a 2-letter country code before assigning a license. If anyone is missing one, you can enter one code for all of them (e.g. `US`, `CA`, `GB`), type `P` to enter per person, or press Enter to skip them.
+7. **Review the Plan Screen:**
+   - Check how many users are `Ready`, skipped, or flagged `DATA AT RISK`.
+   - Press `V` to view the full table of users, `C` to cap a batch if seats are short, or `E` to run it live.
+   - Follow the confirmation prompts to execute.
 
 ---
 
 ## Output files
 
-- `C:\temp\Set-TenantLicenses-Y2K.lnk`: Shortcut created in `C:\temp` for quick re-launching.
-- `C:\temp\LicenseResults_<yyyyMMdd_HHmmss>.csv`: Record of every user processed, showing UPN, result (`Success`, `Skipped`, `DryRun`, or `Failed`), and the specific error message if an assignment failed.
+All files are saved automatically to `C:\temp\`:
+
+- `Plan_<domain>_<ACTION>_<timestamp>.csv`: The dry-run preview generated before execution. Open in Excel to double-check who will be changed or skipped.
+- `Snapshot_<domain>_<ACTION>_<timestamp>.csv`: Backup of each affected user's licenses and country code saved right before any live change is written.
+- `Results_<domain>_<ACTION>_<timestamp>.csv`: Final report showing whether each user succeeded, skipped, or failed (with the error reason).
 
 ---
 
-## Known issues & limitations
+## Good to know & limitations
 
-- **Interactive only:** Relies on console prompts and GUI dialogs (Windows Forms). Not designed for unattended scheduled tasks.
-- **Available units:** Check that the tenant has enough available license units before running a large batch. The script displays available units when listing SKUs.
-- **UsageLocation requirement:** Microsoft Entra ID will reject license assignment if a user does not have a `UsageLocation` set. The script prompts you to set one so assignments do not fail silently.
+- **UK vs GB:** Microsoft 365 requires `GB` for the United Kingdom. Typing `UK` is caught and rejected automatically.
+- **Group-managed licenses:** If a user gets a license from an Entra security group instead of direct assignment, the tool skips them. Update that group in Entra instead.
+- **15-minute plan check:** If you leave a plan sitting on screen for more than 15 minutes before executing, it warns you and re-checks live seat counts so you don't run stale numbers.
+- **Interactive only:** Built for an operator at the keyboard; not for automated scheduled tasks.
 
 ---
 
 ## Cleanup
 
-To remove the temporary shortcut and exported logs:
+When you're done with the client ticket, clear the CSV logs out of `C:\temp\`:
 
 ```powershell
-Remove-Item "C:\temp\Set-TenantLicenses-Y2K.lnk" -Force -ErrorAction SilentlyContinue
-Remove-Item "C:\temp\LicenseResults_*.csv" -Force -ErrorAction SilentlyContinue
+Remove-Item "C:\temp\Plan_*.csv", "C:\temp\Snapshot_*.csv", "C:\temp\Results_*.csv" -Force -ErrorAction SilentlyContinue
 ```
-
