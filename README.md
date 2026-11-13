@@ -36,18 +36,18 @@ gh repo clone get-set-karnkarn-karnkarn/m365-license-mgmt
 ## Requirements
 
 - Windows 10 or 11 (PowerShell 5.1 or 7).
-- **First-time run:** If your PC doesn't have the Microsoft Graph PowerShell modules yet, the script will ask `Install missing modules from PSGallery for CurrentUser? (y/N)`. Type `y` and wait a minute for them to finish.
+- **First-time run:** If Microsoft's Graph licensing modules aren't on your PC yet, the script installs them automatically for your Windows account (no local admin password needed). Wait a minute for that to finish on the first launch.
 
 ---
 
 ## Step-by-step guide
 
 1. **Open the tool:** Double-click `lic.bat` in Windows Explorer.
-2. **Pick the client:** Type the client's domain name (e.g. `contoso.com`) or Tenant ID. A Microsoft sign-in window will pop up—log in with your admin account for that client.
+2. **Pick the client:** Type the client's domain name (e.g. `contoso.com`) or Tenant ID. A Microsoft sign-in window will pop up (check your taskbar if it opens behind the window)—log in with your admin account for that client.
 3. **Confirm the tenant:** Check the company name and domain shown on screen, then type `y` to confirm you're in the right tenant.
 4. **Pick an action from the menu:**
    - `[1] Add License`: Give a license to users from a CSV file, or to all active staff who don't have it yet.
-   - `[2] Swap / Replace`: Take away an old license and give a new one at the same time (e.g. Business Basic to Business Premium). Ask it to preserve disabled sub-apps (like Teams turned off) if the client uses custom plans.
+   - `[2] Swap / Replace`: Take away an old license and give a new one at the same time (e.g. Business Basic to Business Premium). Common licenses show their friendly product name next to Microsoft's SKU code. When asked, press Enter to keep any individually turned-off apps (like Teams disabled) turned off in the new license.
    - `[3] Remove License`: Take away a license from everyone holding it or from a CSV list.
    - `[4] Switch Tenant` / `[5] Refresh SKUs`: Jump to a different client or reload free seat counts after buying more licenses.
 5. **Choose who gets updated:** Either everyone currently holding a specific license, or drag and drop a `.csv` file onto the window.

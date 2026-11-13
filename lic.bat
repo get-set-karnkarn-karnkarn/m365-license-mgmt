@@ -42,6 +42,123 @@ $script:KnownIsoCountries = @(
     "VA","VC","VE","VG","VI","VN","VU","WF","WS","XK","YE","YT","ZA","ZM","ZW"
 )
 
+# Common M365/O365 SKU friendly names (strict 7-bit ASCII)
+$script:SkuFriendlyNames = [hashtable]::new([StringComparer]::OrdinalIgnoreCase)
+@{
+    # Microsoft 365 & Office 365 SMB
+    "O365_BUSINESS_ESSENTIALS"                  = "Microsoft 365 Business Basic"
+    "SMB_BUSINESS_ESSENTIALS"                   = "Microsoft 365 Business Basic"
+    "Microsoft_365_Business_Basic_(no_Teams)"   = "Microsoft 365 Business Basic (no Teams)"
+    "O365_BUSINESS_PREMIUM"                     = "Microsoft 365 Business Standard"
+    "SMB_BUSINESS_PREMIUM"                      = "Microsoft 365 Business Standard"
+    "Microsoft_365_Business_Standard_(no_Teams)"= "Microsoft 365 Business Standard (no Teams)"
+    "SPB"                                       = "Microsoft 365 Business Premium"
+    "Microsoft_365_Business_Premium_(no_Teams)" = "Microsoft 365 Business Premium (no Teams)"
+    "SMB_BUSINESS"                              = "Microsoft 365 Apps for business"
+    "O365_BUSINESS"                             = "Microsoft 365 Apps for business"
+    # Enterprise Suites
+    "STANDARDPACK"                              = "Office 365 E1"
+    "STANDARDWOFFPACK"                          = "Office 365 E2"
+    "ENTERPRISEPACK"                            = "Office 365 E3"
+    "ENTERPRISEWITHSCAL"                        = "Office 365 E4"
+    "ENTERPRISEPREMIUM"                         = "Office 365 E5"
+    "ENTERPRISEPREMIUM_NOPSTNCONF"              = "Office 365 E5 (no Audio Conferencing)"
+    "DESKLESSPACK"                              = "Office 365 F3"
+    "SPE_E3"                                    = "Microsoft 365 E3"
+    "Microsoft_365_E3_(no_Teams)"               = "Microsoft 365 E3 (no Teams)"
+    "SPE_E3_EEA"                                = "Microsoft 365 E3 (EEA)"
+    "SPE_E5"                                    = "Microsoft 365 E5"
+    "Microsoft_365_E5_(no_Teams)"               = "Microsoft 365 E5 (no Teams)"
+    "SPE_E5_EEA"                                = "Microsoft 365 E5 (EEA)"
+    "SPE_F1"                                    = "Microsoft 365 F3"
+    "M365_F1"                                   = "Microsoft 365 F1"
+    "OFFICESUBSCRIPTION"                        = "Microsoft 365 Apps for enterprise"
+    "DEVELOPERPACK_E5"                          = "Microsoft 365 E5 Developer"
+    # Exchange & Defender for Office 365
+    "EXCHANGESTANDARD"                          = "Exchange Online (Plan 1)"
+    "EXCHANGEENTERPRISE"                        = "Exchange Online (Plan 2)"
+    "EXCHANGEDESKLESS"                          = "Exchange Online Kiosk"
+    "EXCHANGE_S_DESKLESS"                       = "Exchange Online Kiosk"
+    "EXCHANGEARCHIVE_ADDON"                     = "Exchange Online Archiving"
+    "ATP_ENTERPRISE"                            = "Defender for Office 365 (Plan 1)"
+    "THREAT_INTELLIGENCE"                       = "Defender for Office 365 (Plan 2)"
+    # Teams, Calling & Meetings
+    "TEAMS_ESSENTIALS"                          = "Microsoft Teams Essentials"
+    "TEAMS_ESSENTIALS_AAD"                      = "Microsoft Teams Essentials (Entra ID)"
+    "Microsoft_Teams_Enterprise_New"            = "Microsoft Teams Enterprise"
+    "Microsoft_Teams_EEA_New"                   = "Microsoft Teams EEA"
+    "TEAMS_EXPLORATORY"                         = "Microsoft Teams Exploratory"
+    "TEAMS_FREE"                                = "Microsoft Teams Free"
+    "TEAMS_PREMIUM"                             = "Microsoft Teams Premium"
+    "MCOEV"                                     = "Microsoft Teams Phone Standard"
+    "PHONESYSTEM_VIRTUALUSER"                   = "Teams Phone Resource Account"
+    "MCOMEETADV"                                = "Teams Audio Conferencing"
+    "MCOPSTN1"                                  = "Teams Domestic Calling Plan"
+    "MCOPSTN2"                                  = "Teams Domestic & Intl Calling Plan"
+    "MCOPSTN5"                                  = "Teams 120 Min Calling Plan"
+    "MCOPSTNC"                                  = "Communications Credits"
+    "MEETING_ROOM"                              = "Teams Rooms Standard"
+    "MTR_PREM"                                  = "Teams Rooms Pro"
+    # Copilot, Power BI & Power Platform
+    "Microsoft_365_Copilot"                     = "Microsoft 365 Copilot"
+    "POWER_BI_STANDARD"                         = "Microsoft Fabric / Power BI (Free)"
+    "POWER_BI_PRO"                              = "Power BI Pro"
+    "PBI_PREMIUM_PER_USER"                      = "Power BI Premium Per User"
+    "FLOW_FREE"                                 = "Power Automate Free"
+    "POWERAUTOMATE_ATTENDED_RPA"                = "Power Automate Premium"
+    "POWERAPPS_VIRAL"                           = "Power Apps Plan 2 Trial"
+    "POWERAPPS_PER_USER"                        = "Power Apps Premium"
+    "CCIBOTS_PRIVPREV_VIRAL"                    = "Copilot Studio Viral Trial"
+    # Security, Entra, Intune & Endpoint
+    "AAD_PREMIUM"                               = "Microsoft Entra ID P1"
+    "AAD_PREMIUM_P2"                            = "Microsoft Entra ID P2"
+    "EMS"                                       = "Enterprise Mobility + Security E3"
+    "EMSPREMIUM"                                = "Enterprise Mobility + Security E5"
+    "INTUNE_A"                                  = "Microsoft Intune Plan 1"
+    "WIN_DEF_ATP"                               = "Defender for Endpoint Plan 2"
+    "DEFENDER_ENDPOINT_P1"                      = "Defender for Endpoint Plan 1"
+    "MDATP_XPLAT"                               = "Defender for Endpoint Plan 1"
+    "MDE_SMB"                                   = "Microsoft Defender for Business"
+    "IDENTITY_THREAT_PROTECTION"                = "Microsoft 365 E5 Security"
+    "INFORMATION_PROTECTION_COMPLIANCE"         = "Microsoft 365 E5 Compliance"
+    "RIGHTSMANAGEMENT"                          = "Azure Information Protection Plan 1"
+    # Visio, Project, SharePoint, OneDrive, Windows
+    "VISIOCLIENT"                               = "Visio Plan 2"
+    "VISIOONLINE_PLAN1"                         = "Visio Plan 1"
+    "PROJECTPREMIUM"                            = "Project Plan 5"
+    "PROJECTPROFESSIONAL"                       = "Project Plan 3"
+    "PROJECTESSENTIALS"                         = "Project Plan 1"
+    "PLANNER_P1"                                = "Planner Plan 1"
+    "PROJECT_P1"                                = "Planner Plan 1"
+    "SHAREPOINTSTANDARD"                        = "SharePoint (Plan 1)"
+    "SHAREPOINTENTERPRISE"                      = "SharePoint (Plan 2)"
+    "SHAREPOINTSTORAGE"                         = "Office 365 Extra File Storage"
+    "ONEDRIVESTANDARD"                          = "OneDrive for Business (Plan 1)"
+    "ONEDRIVEENTERPRISE"                        = "OneDrive for Business (Plan 2)"
+    "WIN10_PRO_ENT_SUB"                         = "Windows 10/11 Enterprise E3"
+    "WIN_ENT_E3"                                = "Windows 10/11 Enterprise E3"
+    "WIN_ENT_E5"                                = "Windows 10/11 Enterprise E5"
+    "STREAM"                                    = "Microsoft Stream Trial"
+    "CLIPCHAMP"                                 = "Microsoft Clipchamp"
+}.GetEnumerator() | ForEach-Object { $script:SkuFriendlyNames[$_.Key] = $_.Value }
+
+function Get-FriendlySkuName {
+    param([string]$SkuPartNumber)
+    if ([string]::IsNullOrWhiteSpace($SkuPartNumber)) { return "" }
+    if ($script:SkuFriendlyNames.ContainsKey($SkuPartNumber)) {
+        return $script:SkuFriendlyNames[$SkuPartNumber]
+    }
+    return ""
+}
+
+function Format-SkuLabel {
+    param($SkuObj)
+    if (-not $SkuObj) { return "" }
+    $friendly = Get-FriendlySkuName -SkuPartNumber $SkuObj.SkuPartNumber
+    if ($friendly) { return "$friendly ($($SkuObj.SkuPartNumber))" }
+    return $SkuObj.SkuPartNumber
+}
+
 function Show-Y2KBoot {
     Clear-Host
     $colors = @("Magenta","Cyan","Yellow","White","DarkMagenta","DarkCyan")
@@ -135,15 +252,20 @@ function Initialize-Prerequisites {
     $missing = @($required | Where-Object { -not (Get-Module -ListAvailable -Name $_) })
 
     if ($missing.Count -gt 0) {
-        Write-Log "Missing required Graph modules: $($missing -join ', ')" "Warn"
-        if (-not (Read-YesNoDefaultNo "Install missing modules from PSGallery for CurrentUser? (y/N)")) {
-            Write-Log "Required modules not installed. Cannot continue." "Error"
-            return $false
-        }
+        Write-Log "First-time setup: installing Microsoft's official licensing tools for your Windows account (no admin needed)..." "Warn"
         try {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $nuget = Get-PackageProvider -Name NuGet -ListAvailable -ErrorAction SilentlyContinue | Where-Object { $_.Version -ge [version]"2.8.5.201" }
+            if (-not $nuget) {
+                Write-Log "Setting up NuGet package provider..." "Muted"
+                Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force -ErrorAction Stop | Out-Null
+            }
+            $repo = Get-PSRepository -Name PSGallery -ErrorAction SilentlyContinue
+            if ($repo -and $repo.InstallationPolicy -ne "Trusted") {
+                Set-PSRepository -Name PSGallery -InstallationPolicy Trusted -ErrorAction SilentlyContinue
+            }
             foreach ($m in $missing) {
-                Write-Log "Installing $m ..." "Info"
+                Write-Log "Installing $m (this may take a minute)..." "Info"
                 Install-Module -Name $m -Repository PSGallery -Scope CurrentUser -Force -AllowClobber -ErrorAction Stop
             }
         } catch {
@@ -184,7 +306,8 @@ function Connect-TenantSession {
 
         Disconnect-TenantSafe
         try {
-            Write-Log "Connecting to Microsoft Graph ($tenantInput)..." "Info"
+            Write-Log "Connecting to Microsoft 365 ($tenantInput)..." "Info"
+            Write-Log "A Microsoft sign-in window is opening - check your taskbar if you don't see it." "Warn"
             Connect-MgGraph -TenantId $tenantInput -Scopes "User.ReadWrite.All","Organization.Read.All" -ContextScope Process -ErrorAction Stop | Out-Null
 
             $org = Get-MgOrganization -ErrorAction Stop | Select-Object -First 1
@@ -308,9 +431,12 @@ function Select-SkuFromList {
     foreach ($s in $Session.Skus) {
         $i++
         $idxMap[$i] = $s
+        $friendly = Get-FriendlySkuName -SkuPartNumber $s.SkuPartNumber
+        $nameCol = if ($friendly) { "$friendly [$($s.SkuPartNumber)]" } else { $s.SkuPartNumber }
+        if ($nameCol.Length -gt 58) { $nameCol = $nameCol.Substring(0, 55) + "..." }
         $statusTag = if ($s.CapabilityStatus -ne "Enabled") { " | Status: $($s.CapabilityStatus)" } else { "" }
-        $exclTag = if ($ExcludeSkuId -and $s.SkuId -eq $ExcludeSkuId) { " [CURRENTLY PICKED AS TAKE AWAY]" } else { "" }
-        $line = ("  {0,2}) {1,-32} Free: {2,5} / {3,-5}{4}{5}" -f $i, $s.SkuPartNumber, $s.AvailableUnits, $s.TotalUnits, $statusTag, $exclTag)
+        $exclTag = if ($ExcludeSkuId -and $s.SkuId -eq $ExcludeSkuId) { " [PICKED TO REMOVE]" } else { "" }
+        $line = ("  {0,2}) {1,-58} Free: {2,5} / {3,-5}{4}{5}" -f $i, $nameCol, $s.AvailableUnits, $s.TotalUnits, $statusTag, $exclTag)
         $c = if ($exclTag) { "DarkGray" } elseif ($s.CapabilityStatus -ne "Enabled" -or $s.AvailableUnits -le 0) { "Yellow" } else { "White" }
         Write-Host $line -ForegroundColor $c
     }
@@ -358,7 +484,7 @@ function Get-UsersByHolders {
 function Get-UsersLackingSku {
     param([string]$SkuId)
     $props = "Id,UserPrincipalName,AccountEnabled,UserType,UsageLocation,AssignedLicenses,LicenseAssignmentStates"
-    Write-Log "Querying active Member users lacking SKU $SkuId..." "Info"
+    Write-Log "Querying active staff accounts (Members) lacking SKU $SkuId..." "Info"
     $all = @(Get-MgUser -All -Property $props -ErrorAction Stop)
     $matched = [System.Collections.Generic.List[object]]::new()
     foreach ($u in $all) {
@@ -377,7 +503,7 @@ function Get-UsersLackingSku {
 function Get-UsersFromCsv {
     $props = "Id,UserPrincipalName,AccountEnabled,UserType,UsageLocation,AssignedLicenses,LicenseAssignmentStates"
     while ($true) {
-        $rawPath = (Read-Host "Enter or drag-and-drop CSV path (needs 'UserPrincipalName' column, or 'b' to go back)").Trim()
+        $rawPath = (Read-Host "Enter or drag-and-drop CSV path (needs a 'UserPrincipalName' column with user sign-in emails, or 'b' to go back)").Trim()
         if ([string]::IsNullOrWhiteSpace($rawPath) -or $rawPath -match '^(b|back)$') { return $null }
         $csvPath = $rawPath.Trim('"', "'")
         if (-not (Test-Path -LiteralPath $csvPath -PathType Leaf)) {
@@ -396,7 +522,7 @@ function Get-UsersFromCsv {
         }
         $cols = @($csvData[0].PSObject.Properties.Name)
         if ($cols -notcontains "UserPrincipalName") {
-            Write-Log "CSV is missing required 'UserPrincipalName' column." "Error"
+            Write-Log "CSV is missing the required 'UserPrincipalName' column (each user's M365 sign-in email)." "Error"
             continue
         }
         $hasLocCol = ($cols -contains "UsageLocation")
@@ -441,12 +567,14 @@ function Resolve-MissingLocationsInMemory {
     if ($needPrompt.Count -eq 0) { return }
 
     Write-Host ""
-    Write-Log "$($needPrompt.Count) Ready user(s) have no UsageLocation in Entra ID." "Warn"
+    Write-Log "$($needPrompt.Count) Ready user(s) have no country code (UsageLocation) set in Microsoft 365." "Warn"
+    Write-Host "  Microsoft requires a country on every account before it can hold a license." -ForegroundColor DarkGray
+    Write-Host "  Common codes: US = United States, CA = Canada, GB = United Kingdom, AU = Australia" -ForegroundColor DarkGray
     $defaultCode = ""
     $perUser = $false
 
     while ($true) {
-        $ans = (Read-Host "Enter a 2-letter ISO code for all of them (e.g. US, GB), 'P' to prompt per user, or Enter to skip them").Trim()
+        $ans = (Read-Host "Enter a 2-letter country code for all of them (e.g. US, CA, GB), 'P' to enter per person, or Enter to skip them").Trim()
         if ([string]::IsNullOrWhiteSpace($ans)) {
             foreach ($r in $needPrompt) {
                 $r.Status = "NoLocation"
@@ -475,7 +603,7 @@ function Resolve-MissingLocationsInMemory {
             continue
         }
         while ($true) {
-            $uAns = (Read-Host "Country code for $($r.UPN) (e.g. US, GB, 'all:US', or Enter to skip)").Trim()
+            $uAns = (Read-Host "2-letter country code for $($r.UPN) (e.g. US, CA, GB, 'all:US' for the rest, or Enter to skip)").Trim()
             if ([string]::IsNullOrWhiteSpace($uAns)) {
                 $r.Status = "NoLocation"
                 $r.Reason = "Missing UsageLocation (skipped)"
@@ -565,10 +693,10 @@ function Test-UserDataAtRisk {
     }
 
     $risks = @()
-    if ($losesExo -and -not $stillHasExo) { $risks += "Exchange mailbox" }
-    if ($losesSpo -and -not $stillHasSpo) { $risks += "OneDrive/SharePoint" }
+    if ($losesExo -and -not $stillHasExo) { $risks += "Email (Exchange mailbox)" }
+    if ($losesSpo -and -not $stillHasSpo) { $risks += "OneDrive / SharePoint" }
     if ($risks.Count -gt 0) {
-        return @{ AtRisk = $true; Reason = ("Loses all " + ($risks -join " & ") + " plans") }
+        return @{ AtRisk = $true; Reason = ("Loses ALL " + ($risks -join " & ") + " access") }
     }
     return @{ AtRisk = $false; Reason = "" }
 }
@@ -654,25 +782,29 @@ function New-LicensePlan {
         $giveSku = Select-SkuFromList -Session $Session -PromptTitle "Select License to GIVE (new/assigned license):" -ExcludeSkuId $excl
         if (-not $giveSku) { return $null }
 
+        $giveLabel = Format-SkuLabel $giveSku
         if ($giveSku.CapabilityStatus -ne "Enabled") {
-            Write-Log "WARNING: $($giveSku.SkuPartNumber) CapabilityStatus is '$($giveSku.CapabilityStatus)'!" "Warn"
-            if (-not (Read-YesNoDefaultNo "Continue with non-Enabled SKU? (y/N)")) { return $null }
+            Write-Log "WARNING: $giveLabel status is '$($giveSku.CapabilityStatus)' (expired, suspended, or in grace period). Assigning it may fail or stop working." "Warn"
+            if (-not (Read-YesNoDefaultNo "Continue anyway with this non-Enabled license? (y/N)")) { return $null }
         }
     }
 
+    $giveLabel = Format-SkuLabel $giveSku
+    $takeLabel = Format-SkuLabel $takeSku
+
     if ($Action -eq "Swap") {
-        $preserveDisabled = Read-YesNoDefaultYes "Preserve user DisabledPlans (e.g. Teams off) where plans match in $($giveSku.SkuPartNumber)? (Y/n)"
+        $preserveDisabled = Read-YesNoDefaultYes "If a user currently has specific apps turned off (like Teams or Exchange disabled), keep those same apps turned off in ${giveLabel}? (Y/n - press Enter for Yes)"
     }
 
     # Scope Selection
     Write-Host ""
     Write-Host "  Select who to apply this to:" -ForegroundColor Yellow
     if ($Action -eq "Add") {
-        Write-Host "  1) CSV file (recommended - supply UserPrincipalName column)" -ForegroundColor White
-        Write-Host "  2) All active enabled Member users who do NOT already have $($giveSku.SkuPartNumber)" -ForegroundColor White
+        Write-Host "  1) CSV file (recommended - supply 'UserPrincipalName' column of sign-in emails)" -ForegroundColor White
+        Write-Host "  2) All active staff accounts (Members) who do NOT already have $giveLabel" -ForegroundColor White
     } else {
-        Write-Host "  1) Everyone currently holding $($takeSku.SkuPartNumber)" -ForegroundColor White
-        Write-Host "  2) CSV file (supply UserPrincipalName column)" -ForegroundColor White
+        Write-Host "  1) Everyone currently holding $takeLabel" -ForegroundColor White
+        Write-Host "  2) CSV file (supply 'UserPrincipalName' column of sign-in emails)" -ForegroundColor White
     }
 
     $scopeChoice = (Read-Host "Choose 1 or 2 (or 'b' to go back)").Trim()
@@ -697,11 +829,11 @@ function New-LicensePlan {
             $notFoundRows = $csvRes.NotFound
         } elseif ($Action -eq "Add" -and $scopeChoice -eq "2") {
             $scopeType = "LackingSku"
-            $scopeLabel = "All active Members lacking $($giveSku.SkuPartNumber)"
+            $scopeLabel = "All active staff lacking $giveLabel"
             $rawUsers = @(Get-UsersLackingSku -SkuId $giveSku.SkuId)
         } elseif ($Action -in @("Swap","Remove") -and $scopeChoice -eq "1") {
             $scopeType = "AllHolders"
-            $scopeLabel = "All holders of $($takeSku.SkuPartNumber)"
+            $scopeLabel = "All holders of $takeLabel"
             $rawUsers = @(Get-UsersByHolders -SkuId $takeSku.SkuId)
         } else {
             $csvRes = Get-UsersFromCsv
@@ -717,7 +849,7 @@ function New-LicensePlan {
     }
 
     if ($Action -eq "Swap" -and $scopeType -eq "Csv") {
-        if (Read-YesNoDefaultNo "If a CSV user does NOT have $($takeSku.SkuPartNumber), give $($giveSku.SkuPartNumber) anyway? (y/N; default skips)") {
+        if (Read-YesNoDefaultNo "If a CSV user does NOT have $takeLabel, give $giveLabel anyway? (y/N; default skips them)") {
             $swapMissingPolicy = "AddAnyway"
         }
     }
@@ -940,25 +1072,27 @@ function Show-PlanReviewScreen {
 
     Show-TenantBanner -Session @{ TenantId=$Plan.Tenant.Id; TenantName=$Plan.Tenant.Name; TenantDomain=$Plan.Tenant.Domain }
 
+    $giveLabel = Format-SkuLabel $Plan.GiveSku
+    $takeLabel = Format-SkuLabel $Plan.TakeSku
     $summaryAction = switch ($Plan.Action) {
-        "Add"    { "GIVE: $($Plan.GiveSku.SkuPartNumber)" }
-        "Remove" { "TAKE AWAY: $($Plan.TakeSku.SkuPartNumber)" }
-        "Swap"   { "TAKE AWAY: $($Plan.TakeSku.SkuPartNumber)  ->  GIVE: $($Plan.GiveSku.SkuPartNumber)" }
+        "Add"    { "GIVE: $giveLabel" }
+        "Remove" { "TAKE AWAY: $takeLabel" }
+        "Swap"   { "TAKE AWAY: $takeLabel  ->  GIVE: $giveLabel" }
     }
     Write-Host " ACTION  $($Plan.Action.ToUpper())   $summaryAction" -ForegroundColor Cyan
     Write-Host " SCOPE   $($Plan.ScopeLabel)" -ForegroundColor DarkGray
     Write-Host " ----------------------------------------------------------------------" -ForegroundColor DarkGray
     Write-Host ("  Ready to execute ................. {0}" -f $readyList.Count) -ForegroundColor $(if ($readyList.Count -gt 0) { "Green" } else { "Yellow" })
     if ($alreadyList.Count -gt 0)    { Write-Host ("  Already done (skip) .............. {0}" -f $alreadyList.Count) -ForegroundColor DarkGray }
-    if ($groupList.Count -gt 0)      { Write-Host ("  Group-managed (skip) ............. {0}   (edit security group instead)" -f $groupList.Count) -ForegroundColor Yellow }
+    if ($groupList.Count -gt 0)      { Write-Host ("  Group-managed (skip) ............. {0}   (assigned via security group - edit group in Entra)" -f $groupList.Count) -ForegroundColor Yellow }
     if ($disabledList.Count -gt 0)   { Write-Host ("  Disabled accounts (skip) ......... {0}" -f $disabledList.Count) -ForegroundColor DarkGray }
     if ($guestList.Count -gt 0)      { Write-Host ("  Guest accounts (skip) ............ {0}" -f $guestList.Count) -ForegroundColor DarkGray }
-    if ($missingOldList.Count -gt 0) { Write-Host ("  Missing old SKU (skip) ........... {0}" -f $missingOldList.Count) -ForegroundColor DarkGray }
-    if ($noLocList.Count -gt 0)      { Write-Host ("  No UsageLocation (skip) .......... {0}" -f $noLocList.Count) -ForegroundColor Yellow }
+    if ($missingOldList.Count -gt 0) { Write-Host ("  Missing old license (skip) ....... {0}" -f $missingOldList.Count) -ForegroundColor DarkGray }
+    if ($noLocList.Count -gt 0)      { Write-Host ("  No country code (skip) ........... {0}" -f $noLocList.Count) -ForegroundColor Yellow }
     if ($notFoundList.Count -gt 0)   { Write-Host ("  Not found in tenant (skip) ....... {0}" -f $notFoundList.Count) -ForegroundColor Red }
     if ($exceedList.Count -gt 0)     { Write-Host ("  Capped by seat limit (skip) ...... {0}" -f $exceedList.Count) -ForegroundColor Yellow }
-    if ($locFixList.Count -gt 0)     { Write-Host ("  Will set UsageLocation ........... {0}" -f $locFixList.Count) -ForegroundColor Yellow }
-    if ($riskList.Count -gt 0)       { Write-Host ("  DATA AT RISK (EXO/SPO loss) ...... {0}" -f $riskList.Count) -ForegroundColor Red }
+    if ($locFixList.Count -gt 0)     { Write-Host ("  Will set country code ............ {0}" -f $locFixList.Count) -ForegroundColor Yellow }
+    if ($riskList.Count -gt 0)       { Write-Host ("  DATA AT RISK (Email/OneDrive) .... {0}" -f $riskList.Count) -ForegroundColor Red }
 
     if ($Plan.GiveSku) {
         $afterGive = $Plan.GiveSku.AvailableUnits - $giveNeeded
@@ -1014,11 +1148,14 @@ function Confirm-TieredExecution {
     Write-Host (" CONFIRMATION GATE | TIER: {0} | ACTION: {1} | AFFECTED: {2} user(s)" -f $tier, $Plan.Action.ToUpper(), $n) -ForegroundColor Yellow
     Write-Host ""
 
+    $giveLabel = Format-SkuLabel $Plan.GiveSku
+    $takeLabel = Format-SkuLabel $Plan.TakeSku
+
     # T1
     $verbPhrase = switch ($Plan.Action) {
-        "Add"    { "give $($Plan.GiveSku.SkuPartNumber) to" }
-        "Remove" { "take away $($Plan.TakeSku.SkuPartNumber) from" }
-        "Swap"   { "swap $($Plan.TakeSku.SkuPartNumber) -> $($Plan.GiveSku.SkuPartNumber) for" }
+        "Add"    { "give $giveLabel to" }
+        "Remove" { "take away $takeLabel from" }
+        "Swap"   { "swap $takeLabel -> $giveLabel for" }
     }
     if (-not (Read-YesNoDefaultNo "Ready to $verbPhrase $n user(s) in $($Plan.Tenant.Name)? (y/N)")) {
         return $false
@@ -1026,15 +1163,15 @@ function Confirm-TieredExecution {
     if ($tier -eq "T1") { return $true }
 
     # T2
-    if (-not (Read-YesNoDefaultNo "Hold up, bestie. That's $n production account(s) getting live changes. You sure sure? (y/N)")) {
+    if (-not (Read-YesNoDefaultNo "Confirm live changes: this will modify $n production user account(s) in $($Plan.Tenant.Name). Continue? (y/N)")) {
         return $false
     }
     if ($tier -eq "T2") { return $true }
 
     # T3
     Write-Host ""
-    Write-Host "Do you really, really wanna do this in $($Plan.Tenant.Name)?" -ForegroundColor Red
-    $typedDomain = (Read-Host "Type the exact tenant domain ($($Plan.Tenant.Domain)) to continue").Trim()
+    Write-Host "HIGH-IMPACT ACTION in $($Plan.Tenant.Name) ($n user(s) affected)." -ForegroundColor Red
+    $typedDomain = (Read-Host "Type the exact tenant domain ($($Plan.Tenant.Domain)) to confirm").Trim()
     if ($typedDomain -ne $Plan.Tenant.Domain -and $typedDomain.ToLowerInvariant() -ne $Plan.Tenant.Domain.ToLowerInvariant()) {
         Write-Log "Domain did not match '$($Plan.Tenant.Domain)'. Returning to plan review." "Warn"
         return $false
@@ -1043,15 +1180,16 @@ function Confirm-TieredExecution {
 
     # T4
     Write-Host ""
-    Write-Host ">>> REALLY REALLY REALLY?! <<<" -ForegroundColor Red
+    Write-Host "CRITICAL CONFIRMATION REQUIRED" -ForegroundColor Red
     if ($riskCount -gt 0) {
-        Write-Host "This removes Exchange/SharePoint access and can start the ~30-day data deletion clock for $riskCount user(s) ($n total affected)." -ForegroundColor Red
+        Write-Host "WARNING: $riskCount user(s) will lose ALL Email (Exchange) and/or OneDrive/SharePoint access." -ForegroundColor Red
+        Write-Host "Removing this access starts Microsoft's ~30-day countdown before mailbox/OneDrive data is deleted ($n total affected)." -ForegroundColor Red
     } else {
-        Write-Host "This runs a bulk $($Plan.Action.ToUpper()) across ALL $n holders in $($Plan.Tenant.Domain)." -ForegroundColor Red
+        Write-Host "WARNING: This runs a bulk $($Plan.Action.ToUpper()) across ALL $n holders in $($Plan.Tenant.Domain)." -ForegroundColor Red
     }
-    $verbToken = if ($Plan.Action -eq "Swap") { "SWAP" } else { "REMOVE" }
+    $verbToken = switch ($Plan.Action) { "Swap" { "SWAP" } "Remove" { "REMOVE" } default { "ADD" } }
     $expectedToken = "$verbToken $n"
-    $typedToken = (Read-Host "Type '$expectedToken' exactly to pull the trigger").Trim()
+    $typedToken = (Read-Host "Type '$expectedToken' exactly to run live changes").Trim()
     if ($typedToken -cne $expectedToken) {
         Write-Log "Confirmation token mismatch (expected '$expectedToken'). Returning to plan review." "Warn"
         return $false
@@ -1259,6 +1397,9 @@ function Invoke-LivePlanExecution {
     Write-Host (" EXECUTION COMPLETE : Success {0} | Failed {1} | Skipped {2}" -f $okCount, $failCount, $skipCount) -ForegroundColor $(if ($failCount -gt 0) { "Yellow" } else { "Green" })
     Write-Host (" Rollback Snapshot  : {0}" -f $snapshotPath) -ForegroundColor DarkGray
     Write-Host (" Results CSV        : {0}" -f $resPath) -ForegroundColor Cyan
+    if ($failCount -gt 0) {
+        Write-Host " [!] Open Results CSV to see why items failed. Keep Snapshot CSV if rollback is needed." -ForegroundColor Yellow
+    }
     Write-Host "======================================================================" -ForegroundColor DarkMagenta
 
     # Refresh SKUs in background of session on next use
