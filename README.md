@@ -39,10 +39,10 @@ Clone the repo or grab the script directly:
 
 ```powershell
 # Clone with git
-git clone https://github.com/get-set-karn/m365-license-mgmt.git
+git clone https://github.com/get-set-karnkarn-karnkarn/m365-license-mgmt.git
 
 # Or with GitHub CLI
-gh repo clone get-set-karn/m365-license-mgmt
+gh repo clone get-set-karnkarn-karnkarn/m365-license-mgmt
 ```
 Or click **Code** > **Download ZIP** on the GitHub repo page.
 
@@ -90,3 +90,4 @@ To remove the temporary shortcut and exported logs:
 Remove-Item "C:\temp\Set-TenantLicenses-Y2K.lnk" -Force -ErrorAction SilentlyContinue
 Remove-Item "C:\temp\LicenseResults_*.csv" -Force -ErrorAction SilentlyContinue
 ```
+
