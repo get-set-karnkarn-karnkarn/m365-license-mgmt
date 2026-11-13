@@ -1,0 +1,21 @@
+# Credentials & Secrets
+*.pfx
+*.cer
+*.key
+*.pem
+*.password
+
+# Temporary files & shortcuts
+*.tmp
+*.lnk
+*.log
+
+# CSV outputs (contain client UPNs)
+*.csv
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
